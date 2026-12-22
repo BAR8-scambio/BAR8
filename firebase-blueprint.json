@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public BAR8 user profile and optional storefront metadata without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "accountType": { "type": "string", "enum": ["privato", "professionista", "azienda"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "verified": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["free", "base", "pro", "business"] },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "activeListingsCount": { "type": "number" },
+        "storefrontViews": { "type": "number" },
+        "storefrontContacts": { "type": "number" },
+        "openingHours": { "type": "string", "maxLength": 160 },
+        "categories": { "type": "array" },
+        "socialLinks": { "type": "object" },
+        "jobProfile": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountType", "city", "verified", "plan", "rating", "reviewsCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and preferences accessible only to the account owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "phoneVerified": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "savedIds": { "type": "array" },
+        "savedSearches": { "type": "array" },
+        "recentSearches": { "type": "array" },
+        "favoriteCategories": { "type": "array" },
+        "blockedUserIds": { "type": "array" },
+        "consentsAccepted": { "type": "boolean" },
+        "marketingOptIn": { "type": "boolean" },
+        "currency": { "type": "string", "enum": ["EUR", "CHF", "USD"] },
+        "language": { "type": "string", "enum": ["it", "en"] },
+        "resumeUrl": { "type": "string", "maxLength": 500 },
+        "suspended": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "consentsAccepted", "suspended", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Marketplace product or service listing for sale.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "ownerType": { "type": "string", "enum": ["privato", "professionista", "azienda"] },
+        "ownerVerified": { "type": "boolean" },
+        "ownerRating": { "type": "number" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "subcategory": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["EUR", "CHF", "USD"] },
+        "negotiable": { "type": "boolean" },
+        "condition": { "type": "string", "enum": ["nuovo", "come_nuovo", "buono", "usato", "da_riparare"] },
+        "city": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 60 },
+        "deliveryMode": { "type": "string", "enum": ["ritiro", "spedizione", "entrambi"] },
+        "shippingCost": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["online_protetto", "trattativa_privata", "entrambi"] },
+        "quantity": { "type": "number" },
+        "tags": { "type": "array" },
+        "mediaUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "visualKey": { "type": "string", "maxLength": 40 },
+        "durationDays": { "type": "number" },
+        "sponsored": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "draft", "sold", "expired", "paused"] },
+        "views": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "description", "category", "price", "condition", "city", "deliveryMode", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "TradeListing": {
+      "title": "TradeListing",
+      "description": "Barter/exchange listing specifying what is offered and desired.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "ownerVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "offeredItem": { "type": "string", "maxLength": 160 },
+        "wantedItem": { "type": "string", "maxLength": 160 },
+        "estimatedValue": { "type": "number" },
+        "cashAdjustmentAllowed": { "type": "boolean" },
+        "acceptedCategories": { "type": "array" },
+        "condition": { "type": "string", "enum": ["nuovo", "come_nuovo", "buono", "usato", "da_riparare"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "city": { "type": "string", "maxLength": 80 },
+        "deliveryMode": { "type": "string", "enum": ["locale", "spedizione", "entrambi"] },
+        "mediaUrls": { "type": "array" },
+        "visualKey": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "completed", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "offeredItem", "wantedItem", "estimatedValue", "condition", "city", "deliveryMode", "status", "createdAt", "updatedAt"]
+    },
+    "TradeProposal": {
+      "title": "TradeProposal",
+      "description": "Formal barter proposal linking proposer and receiver.",
+      "type": "object",
+      "properties": {
+        "tradeId": { "type": "string", "maxLength": 128 },
+        "tradeTitle": { "type": "string", "maxLength": 120 },
+        "proposerId": { "type": "string", "maxLength": 128 },
+        "proposerName": { "type": "string", "maxLength": 80 },
+        "receiverId": { "type": "string", "maxLength": 128 },
+        "receiverName": { "type": "string", "maxLength": 80 },
+        "offeredDescription": { "type": "string", "maxLength": 500 },
+        "cashDifference": { "type": "number" },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tradeId", "proposerId", "receiverId", "offeredDescription", "cashDifference", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Direct purchase order with escrow-style status progression.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 120 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 80 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["EUR", "CHF", "USD"] },
+        "commissionFee": { "type": "number" },
+        "shippingAddressNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["escrow_held", "shipped", "delivered", "completed", "disputed", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "buyerId", "sellerId", "amount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Job offer published by businesses, professionals, or individuals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "responsibilities": { "type": "string", "maxLength": 1500 },
+        "requirements": { "type": "string", "maxLength": 1500 },
+        "skills": { "type": "array" },
+        "contractType": { "type": "string", "enum": ["tempo_pieno", "part_time", "temporaneo", "freelance", "stage"] },
+        "workMode": { "type": "string", "enum": ["presenza", "ibrido", "remoto"] },
+        "experienceLevel": { "type": "string", "enum": ["entry", "junior", "mid", "senior"] },
+        "salaryMin": { "type": "number" },
+        "salaryMax": { "type": "number" },
+        "city": { "type": "string", "maxLength": 80 },
+        "schedule": { "type": "string", "maxLength": 100 },
+        "benefits": { "type": "string", "maxLength": 400 },
+        "positions": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "sponsored": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "closed", "draft"] },
+        "views": { "type": "number" },
+        "applicationsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "title", "sector", "description", "contractType", "workMode", "city", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate application for a specific job offer.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 100 },
+        "applicantId": { "type": "string", "maxLength": 128 },
+        "applicantName": { "type": "string", "maxLength": 80 },
+        "employerId": { "type": "string", "maxLength": 128 },
+        "coverLetter": { "type": "string", "maxLength": 2000 },
+        "resumeUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["inviata", "in_revisione", "colloquio", "accettata", "rifiutata"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "applicantId", "employerId", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Secure 1-to-1 internal messaging thread.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "subjectTitle": { "type": "string", "maxLength": 120 },
+        "subjectType": { "type": "string", "enum": ["listing", "trade", "job", "storefront"] },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "archivedBy": { "type": "array" },
+        "unreadBy": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "subjectTitle", "subjectType", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "flaggedSafety": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified post-interaction rating and review.",
+      "type": "object",
+      "properties": {
+        "reviewerId": { "type": "string", "maxLength": 128 },
+        "reviewerName": { "type": "string", "maxLength": 80 },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "interactionType": { "type": "string", "enum": ["acquisto", "vendita", "scambio", "collaborazione"] },
+        "interactionId": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "number" },
+        "reliability": { "type": "number" },
+        "communication": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "agreements": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewerId", "targetUserId", "interactionType", "interactionId", "rating", "comment", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Subscription, promotion, or order payment record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["abbonamento", "sponsorizzazione", "lavoro_premium", "ordine"] },
+        "description": { "type": "string", "maxLength": 200 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["EUR", "CHF", "USD"] },
+        "method": { "type": "string", "maxLength": 40 },
+        "invoiceCode": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["completato", "rimborsato", "in_attesa"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "description", "amount", "currency", "invoiceCode", "status", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation report on a listing, user, trade, or conversation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["listing", "trade", "user", "conversation", "review", "job"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["aperta", "in_revisione", "risolta", "respinta"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Admin-configurable plans, commissions, banned keywords, categories, and banners.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 64 },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "data", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Audit log of administrative moderation and configuration actions.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Trusted admin role marker documents."
+    },
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public profile and storefront data."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII and user settings isolated from public reads."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Sale listings across BAR8 categories."
+    },
+    "/trade_listings/{tradeId}": {
+      "schema": { "$ref": "#/entities/TradeListing" },
+      "description": "Barter/exchange listings."
+    },
+    "/trade_proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/TradeProposal" },
+      "description": "Formal barter proposals between two users."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Direct purchase orders."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Job postings."
+    },
+    "/job_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Messaging threads bounded to 2 participants."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages secured via Master Gate parent conversation check."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified user reviews."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Billing receipts and payments."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Safety and moderation reports."
+    },
+    "/platform_config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Admin-managed plans, commissions, banned words, and banners."
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Audit log of admin operations."
+    }
+  }
+}

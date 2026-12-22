@@ -1,0 +1,6 @@
+{
+  "name": "BAR8",
+  "description": "Piattaforma italiana originale di annunci, compravendita, baratto, scambio, vetrine professionali e lavoro tra privati, professionisti e aziende.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
